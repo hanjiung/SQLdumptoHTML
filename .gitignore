@@ -1,0 +1,27 @@
+# Do not commit database dumps, backups, or exported views.
+*.[sS][qQ][lL]
+!/sample.sql
+*.sql.*
+*.dmp
+*.dump
+*.bak
+*.sqlite*
+*.db
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.zip
+*.gz
+*.html
+!/index.html
+!/src/*.html
+data/
+exports/
+outputs/
+work/
+.env*
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db

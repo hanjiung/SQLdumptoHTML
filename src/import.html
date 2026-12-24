@@ -1,0 +1,36 @@
+<input type="file" accept=".sql,.dmp,.bak,.trn,.mdf,.ndf,.ldf,.bacpac,.dacpac,.tsql,.dpdump,.expdp,.dump,text/plain,application/sql" id="sqlFile" hidden>
+<div id="welcome">
+  <div class="mast"><div class="brandName"><div class="logo"><svg><use href="#db"/></svg></div><strong>SQL Dump to HTML</strong></div>
+    <div class="local"><svg><use href="#lock"/></svg>내 PC에서만 처리</div>
+  </div>
+  <section class="intro">
+    <h1>SQL 파일을 표로 열기</h1>
+    <p>테이블별로 검색하고 HTML이나 엑셀로 저장할 수 있습니다.</p>
+    <div id="dropzone">
+      <svg class="paper" viewBox="0 0 92 82" aria-hidden="true">
+        <rect x="10" y="14" width="54" height="58" rx="7" fill="#E0EBFC" stroke="#AEC7E8" transform="rotate(-9 37 43)"/>
+        <rect x="22" y="5" width="54" height="65" rx="7" fill="white" stroke="#477FC8" stroke-width="2"/>
+        <path d="M32 17H50M32 24H61" stroke="#5D88C3" stroke-width="3"/>
+        <rect x="32" y="33" width="34" height="25" rx="2" fill="#EFF5FF" stroke="#4274B6"/>
+        <path d="M32 41h34M32 49h34M45 33v25" stroke="#4274B6" stroke-width="1.6"/>
+        <circle cx="71" cy="60" r="15" fill="#205EB6" stroke="#205EB6"/>
+        <path d="M64 60h14m-7-7v14" stroke="white" stroke-width="2.5"/>
+      </svg>
+      <h2>여기에 .sql 파일을 끌어다 놓으세요</h2>
+      <p>MySQL 또는 MariaDB 덤프 한 개 · UTF-8</p>
+      <button class="primary" id="chooseSql"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v10H3zM3 11h18"/></svg>SQL 파일 선택</button>
+    </div>
+    <button type="button" id="demo">예제 데이터로 둘러보기</button>
+    <div class="annotation"><svg><use href="#info"/></svg><p>선택한 파일은 브라우저에서만 처리됩니다. 저장한 HTML과 엑셀에는 검색 결과와 관계없이 전체 데이터가 포함됩니다.</p></div>
+    <noscript>자바스크립트를 사용할 수 있는 Chrome이나 Edge에서 이 파일을 열어 주세요.</noscript>
+  </section>
+</div>
+<div id="dragmask" hidden><div><svg><use href="#file"/></svg>파일을 놓으면 표가 열립니다.</div></div>
+<dialog id="activity" aria-labelledby="workTitle" aria-describedby="workFile issue">
+  <section>
+    <h2 id="workTitle" role="status"></h2><p id="workFile"></p>
+    <div id="workInfo"><progress max="100" id="progress"></progress><div class="statusLine"><span id="workStatus"></span><b id="percentage"></b></div></div>
+    <p id="issue" hidden></p>
+    <div class="taskEnds"><button class="plain" id="stopTask">취소</button><button class="primary" id="retry" hidden>다른 파일 선택</button></div>
+  </section>
+</dialog>

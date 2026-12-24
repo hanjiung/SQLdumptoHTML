@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; @@WORKER@@ img-src data:; script-src 'sha256-__SHA__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>SQL Dump to HTML</title>
+<style>
+@@CSS@@
+</style>
+</head>
+<body@@STATE@@>
+@@IMPORT@@
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></symbol>
+<symbol id="structure" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18M8 3v18"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM14 2v6h5M9 12h6M9 16h6"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
+</svg>
+<div id="shade"></div>
+<aside aria-label="테이블 목록">
+<div class="brand"><div class="logo"><svg><use href="#db"/></svg></div><div><b>SQL Dump</b><span id="dbsize"></span></div><button id="hideMenu" class="square" aria-label="목록 닫기"><svg><use href="#close"/></svg></button></div>
+<label class="searchbox find"><svg><use href="#find"/></svg><input id="lookup" type="search" placeholder="테이블 찾기" aria-label="테이블 찾기" autocomplete="off" spellcheck="false"></label>
+<label class="check sideCheck"><input type="checkbox" id="nonempty">빈 테이블 숨기기</label>
+<nav id="tables" aria-label="테이블 목록"></nav>
+<div class="sidefoot"><svg><use href="#lock"/></svg>오프라인 보기 · 원본값 포함</div>
+</aside>
+<main>
+<div class="top">
+<button id="menu" class="square" aria-label="테이블 목록 열기"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<div class="filename"><svg><use href="#file"/></svg><span id="source"></span></div><svg><use href="#right"/></svg><span id="group"></span>
+@@ACTIONS@@
+<button class="plain" id="guide" aria-label="보기 안내"><svg><use href="#info"/></svg>보기 안내</button>
+</div>
+<div class="headline">
+<div class="titleblock"><h1 id="title">테이블 보기</h1><code id="dbname"></code></div>
+<div class="metrics"><span><b id="total">–</b> 행</span><i></i><span><b id="columns">–</b> 열</span></div>
+</div>
+<div class="toolbox">
+<div class="tabs" role="group" aria-label="표시 방식"><button id="rowsTab" aria-pressed="true"><svg><use href="#list"/></svg>데이터</button><button id="fieldsTab" aria-pressed="false"><svg><use href="#structure"/></svg>열 정보</button></div>
+<div id="tools">
+<select id="field" aria-label="검색할 열"></select>
+<label class="searchbox"><svg><use href="#find"/></svg><input id="query" type="search" placeholder="표 안에서 검색" aria-label="표 안에서 검색" autocomplete="off" spellcheck="false"></label>
+<label class="check exact"><input id="exact" type="checkbox">일치</label>
+<button id="reset" title="검색과 정렬 초기화" class="square" aria-label="검색과 정렬 초기화"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+</div>
+</div>
+<div class="notebar" id="notice" hidden></div>
+<div id="frame"><div id="grid" tabindex="0" aria-label="테이블 내용"><div class="empty">데이터를 읽고 있습니다.</div></div></div>
+<footer><div id="counter" role="status"></div><span class="helper" id="hint">행을 클릭하면 전체 내용을 볼 수 있습니다.</span>
+<div class="pager" id="pager">
+<select id="size" aria-label="페이지당 행 수"><option value="25">25행씩</option><option value="50" selected>50행씩</option><option value="100">100행씩</option><option value="250">250행씩</option></select>
+<button class="square" id="first" aria-label="첫 페이지"><svg viewBox="0 0 24 24"><path d="M5 6v12m13-12-6 6 6 6"/></svg></button>
+<button class="square" id="prev" aria-label="이전 페이지"><svg><use href="#left"/></svg></button>
+<input id="page" aria-label="페이지 번호" inputmode="numeric" value="1"><span>/</span><span id="pages">1</span>
+<button class="square" id="next" aria-label="다음 페이지"><svg><use href="#right"/></svg></button>
+<button class="square" id="last" aria-label="마지막 페이지"><svg viewBox="0 0 24 24"><path d="M19 6v12M6 6l6 6-6 6"/></svg></button>
+</div></footer>
+</main>
+<dialog id="help"><header><h2>보기 안내</h2><button aria-label="닫기" class="square" id="closeHelp"><svg><use href="#close"/></svg></button></header>
+<div class="helpbody">
+@@HELP@@
+<h3>원하는 표 찾기</h3><p>왼쪽에서 테이블명이나 설명을 검색하세요. 좁은 화면에서는 왼쪽 위 메뉴로 목록을 엽니다. ‘열 정보’에서 자료형, 기본 키, 참조 열을 확인할 수 있습니다.</p>
+<h3>검색과 정렬</h3><p>열을 선택하면 그 열만 검색합니다. ‘일치’를 선택하면 셀 전체가 검색어와 같은 행만 표시합니다. 열 제목을 누르면 오름차순, 내림차순, 원래 순서로 바뀝니다.</p>
+<h3>원본 값 확인</h3><p>행을 클릭하면 생략된 긴 내용까지 볼 수 있습니다. 날짜와 시각은 원본에 적힌 그대로 표시합니다. NULL은 값이 없음을 뜻하며 빈 문자열이나 숫자 0과 구분됩니다.</p>
+<h3>개인정보와 파일 관리</h3><p>원본에 저장된 개인정보와 인증 정보가 그대로 표시될 수 있습니다. 긴 값은 행을 클릭하면 전체 내용을 볼 수 있습니다. 이 파일은 인터넷 연결 없이 작동합니다.</p>
+</div></dialog>
+<dialog id="detail"><header><div><h2 id="detailTitle"></h2><small id="detailNum"></small></div><div class="btns"><button id="priorRow" aria-label="이전 행" class="square"><svg><use href="#left"/></svg></button><button id="nextRow" aria-label="다음 행" class="square"><svg><use href="#right"/></svg></button><button aria-label="상세 닫기" class="square" id="closeDetail"><svg><use href="#close"/></svg></button></div></header><dl id="fields"></dl></dialog>
+__PAYLOAD__
+<script>__SCRIPT__</script>
+</body></html>
